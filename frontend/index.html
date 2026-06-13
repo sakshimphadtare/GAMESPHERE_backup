@@ -1,0 +1,47 @@
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <title>GameSphere Login Page</title>
+        <link rel="stylesheet" href="./css/auth.css" />
+      </head>
+      <body>
+        <div class="background">
+          <div class="shape"></div>
+          <div class="shape"></div>
+        </div>
+        <form id="loginForm" method="post">
+          <div>
+            <img id="logo" src="./assets/images/logo.jpg" alt="Logo" />
+            <h3>GameSphere</h3>
+          </div>
+          <h3>Login Page</h3>
+          <label for="userName">Username</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="gamer@123"
+            id="userName"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="******"
+            id="password"
+            required
+          />
+
+          <div id="errorMessage"></div>
+
+          <button id="login-button">Log In</button>
+          <button id="createAccountBtn" type="submit">
+            Create New Account
+          </button>
+        </form>
+        <script src="/frontend/js/app.js"></script>
+      </body>
+    </html>
+  </body>
+</html>

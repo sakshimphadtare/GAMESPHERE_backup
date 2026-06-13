@@ -1,0 +1,90 @@
+* {
+    padding: 0;
+    margin: 0;
+    /* box-sizing: border-box; */
+    font-family: "Raleway", sans-serif;
+  }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: url("mario-bg.jpg");
+    background-size: cover;
+}
+nav{background-color: rgb(37, 9, 37);
+    color:white;
+    height:65px;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    padding:0 12px;
+    font-family: "Roboto", sans-serif;
+}
+
+nav ul{
+    list-style-type: none;
+    
+}
+#board {
+    width: 540px;
+    height: 540px;
+    /* background-color: green; */
+
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+
+    background: url("soil.png");
+    background-size: cover;
+    border: 3px solid white;
+    border-radius: 25px;
+}
+#board div {
+    /* board = 540 x 540, divide into 3x3 tiles --> 180 x 180 per div */
+    width: 180px; 
+    height: 180px;
+    background-image: url("pipe.png");
+    background-size: cover;
+}
+
+
+
+#board div img{
+     width:100px;
+    height:100px;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+#exitBtn {
+    padding: 8px 15px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  #exitBtn:hover {
+    scale: 1.05;
+    transition: ease-in-out;
+    transition-delay: 500;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+  }
+  #resetBtn {
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    background-color: rgb(212, 28, 0);
+  }
+  
+  footer {
+    margin-top: 1rem;
+  }

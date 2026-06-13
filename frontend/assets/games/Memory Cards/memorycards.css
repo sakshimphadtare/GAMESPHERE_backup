@@ -1,0 +1,68 @@
+body {
+    background: url("/frontend/assets/games/Memory Cards/pokemon-bg.jpg");
+    background-size: cover;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background-color: rgb(37, 9, 37);
+    color: white;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-family: "Roboto", sans-serif;
+}
+
+.errors {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+}
+#board-container {
+    margin-top: 20px; /* Adjusted margin to provide space below the navigation bar */
+    margin-bottom: 8px; /* Adjusted margin to provide space below the navigation bar */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center the game board vertically */
+}
+
+#board {
+    height: 472px; /* Adjusted height to accommodate the nav bar */
+    width: 475px;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: whitesmoke;
+    border: 10px solid lightgrey;
+}
+
+.card {
+    height: 128px;
+    width: 90px;
+    margin: 2.5px;
+}
+#exitBtn {
+    padding: 8px 15px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  #exitBtn:hover {
+    scale: 1.05;
+    transition: ease-in-out;
+    transition-delay: 500;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+  }
+  

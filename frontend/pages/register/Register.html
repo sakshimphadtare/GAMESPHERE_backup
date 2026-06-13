@@ -1,0 +1,72 @@
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <title>GameSphere Registration Page</title>
+        <link rel="stylesheet" href="/frontend/css/auth.css">
+      </head>
+      <body>
+        <div class="background">
+          <div class="shape"></div>
+          <div class="shape"></div>
+        </div>
+        <div id="container">
+          <form id="registrationForm" method="post">
+            <div>
+              <img id="logo" src="/frontend/assets/images/logo.jpg" alt="Logo" />
+              <h3>GameSphere</h3>
+            </div>
+            <h3>Registration Page</h3>
+            <div id="confirmationMessage"></div>
+            <label for="first_name">First Name</label>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="Adam"
+              id="first_name"
+              required
+            />
+
+            <label for="last_name">Last Name</label>
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Jones"
+              id="last_name"
+              required
+            />
+
+            <label for="user_name">Username</label>
+            <input
+              type="text"
+              name="username"
+              placeholder="gamer@1234"
+              id="user_name"
+              required
+            />
+
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              name="userEmail"
+              placeholder="adamjones@mail.com"
+              id="email"
+              required
+            />
+
+            <label for="password">Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="******"
+              id="password"
+              required
+            />
+
+            <button type="submit">Create Account</button>
+          </form>
+        </div>
+        <script src="/frontend/js/app.js"></script>
+      </body>
+    </html>
+  </body>
+</html>

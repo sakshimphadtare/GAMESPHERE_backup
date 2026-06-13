@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wall Smasher</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="/frontend/css/style.css" />
+
+    <style>
+        body{
+            background-image: url("/Wall Smasher/download.jpg");
+            background-size: cover;
+        }
+        /* CSS styles for the game */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: "Raleway", sans-serif;
+        }
+
+        body {
+            background-image: url("/Wall Smasher/wallsbg.avif");
+            background-size: cover;
+        }
+
+        canvas {
+            background-color: black; /* Set canvas background color to black */
+            border: 2px solid black;
+            display: block;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: rgb(37, 9, 37);
+            color: white;
+            height: 65px;
+            font-size: 27px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-family: "Roboto", sans-serif;
+        }
+
+        nav ul {
+            list-style-type: none;
+        }
+
+        #restartButton,
+        #pauseButton {
+            position: absolute;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #restartButton {
+            top: 70px;
+            right: 30px;
+            background-color: #0088ff; /* Green */
+        }
+
+        #restartButton:hover {
+            background-color: #22e02c; /* Darker Green */
+        }
+
+        #pauseButton {
+            top: 130px; /* Adjust the top position to align below the restart button */
+            right: 36px;
+            background-color: #0088ff;/* Red */
+        }
+
+        #pauseButton:hover {
+            background-color: #e80505; /* Darker Red */
+        }
+    </style>
+</head>
+<body>
+    <nav>
+      <button id="exitBtn"><i class="fa-solid fa-arrow-left"></i></button>
+
+        <ul>
+            <li>WallSmasher.com</li>
+        </ul>
+    </nav>
+    <canvas id="gameCanvas"></canvas>
+    <button id="restartButton">Restart Game</button> <!-- New button for restarting the game -->
+    <button id="pauseButton">Pause Game</button> <!-- New button for pausing the game -->
+    <script>
+        // JavaScript code for the game
+        // Canvas setup
+        let canvas = document.getElementById("gameCanvas");
+        let ctx = canvas.getContext("2d");
+        let canvasWidth = 1000;
+        let canvasHeight = 600;
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+
+        // Ball setup
+        let ballRadius = 14;
+        let ballX = canvasWidth / 2;
+        let ballY = canvasHeight - 30;
+        let ballSpeedX = 5;
+        let ballSpeedY = -5;
+
+        // Game over flag
+        let gameOver = false;
+        
+        // Pause flag
+        let paused = false;
+
+        // Paddle setup
+        let paddleWidth = 100;
+        let paddleHeight = 20;
+        let paddleX = (canvasWidth - paddleWidth) / 2;
+
+        // Brick setup
+        let brickRowCount = 5;
+        let brickColumnCount = 8;
+        let brickWidth = 105;
+        let brickHeight = 20;
+        let brickPadding = 10;
+        let brickOffsetTop = 30;
+        let brickOffsetLeft = 30;
+
+        let bricks = [];
+        for (let c = 0; c < brickColumnCount; c++) {
+            bricks[c] = [];
+            for (let r = 0; r < brickRowCount; r++) {
+                bricks[c][r] = { x: 0, y: 0, status: 1 };
+            }
+        }
+
+        // Event listener for mouse movement
+        canvas.addEventListener("mousemove", function(event) {
+            let mouseX = event.clientX - canvas.offsetLeft;
+            if (mouseX > 0 && mouseX < canvasWidth) {
+                paddleX = mouseX - paddleWidth / 2;
+            }
+        });
+
+        // Event listener for pause button click
+        document.getElementById("pauseButton").addEventListener("click", function() {
+            paused = !paused; // Toggle pause state
+            if (!paused) {
+                // If game is unpaused, resume the game loop
+                requestAnimationFrame(draw);
+            }
+        });
+
+        // Collision detection
+        function collisionDetection() {
+            for (let c = 0; c < brickColumnCount; c++) {
+                for (let r = 0; r < brickRowCount; r++) {
+                    let brick = bricks[c][r];
+                    if (brick.status === 1) {
+                        if (ballX > brick.x && ballX < brick.x + brickWidth && ballY > brick.y && ballY < brick.y + brickHeight) {
+                            ballSpeedY = -ballSpeedY;
+                            brick.status = 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Draw functions
+        function drawBall() {
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+            ctx.fillStyle = "blue";
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function drawPaddle() {
+            ctx.beginPath();
+            ctx.rect(paddleX, canvasHeight - paddleHeight, paddleWidth, paddleHeight);
+            ctx.fillStyle = "yellow";
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function drawBricks() {
+            for (let c = 0; c < brickColumnCount; c++) {
+                for (let r = 0; r < brickRowCount; r++) {
+                    if (bricks[c][r].status === 1) {
+                        let brickX = (c * (brickWidth + brickPadding)) + brickOffsetLeft;
+                        let brickY = (r * (brickHeight + brickPadding)) + brickOffsetTop;
+                        bricks[c][r].x = brickX;
+                        bricks[c][r].y = brickY;
+                        ctx.beginPath();
+                        ctx.rect(brickX, brickY, brickWidth, brickHeight);
+                        ctx.fillStyle = "red";
+                        ctx.fill();
+                        ctx.closePath();
+                    }
+                }
+            }
+        }
+
+        function drawGameOver() {
+            ctx.font = "30px Arial";
+            ctx.fillStyle = "white";
+            ctx.textAlign = "center";
+            ctx.fillText("Game Over", canvasWidth / 2, canvasHeight / 2);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            drawBricks();
+            drawBall();
+            drawPaddle();
+            collisionDetection();
+
+            
+            // Ball movement
+            if (!paused) { // Check if the game is paused
+                ballX += ballSpeedX;
+                ballY += ballSpeedY;
+
+                // Ball collision with walls
+                if (ballX + ballSpeedX > canvasWidth - ballRadius || ballX + ballSpeedX < ballRadius) {
+                    ballSpeedX = -ballSpeedX;
+                }
+                if (ballY + ballSpeedY < ballRadius) {
+                    ballSpeedY = -ballSpeedY;
+                } else if (ballY + ballSpeedY > canvasHeight - ballRadius) {
+                    // Ball collision with paddle
+                    if (ballX > paddleX && ballX < paddleX + paddleWidth) {
+                        ballSpeedY = -ballSpeedY;
+                    } else {
+                        // Game over
+                        gameOver = true;
+                    }
+                }
+            }
+
+            if (gameOver) {
+                drawGameOver();
+            } else {
+                requestAnimationFrame(draw);
+            }
+        }
+
+        // Add an event listener to the restart button
+        let restartButton = document.getElementById("restartButton");
+        restartButton.addEventListener("click", restartGame);
+
+        // Function to restart the game
+        function restartGame() {
+            // Reset ball position
+            ballX = canvasWidth / 2;
+            ballY = canvasHeight - 30;
+            
+            // Reset ball speed
+            ballSpeedX = 5;
+            ballSpeedY = -5;
+            
+            // Reset paddle position
+            paddleX = (canvasWidth - paddleWidth) / 2;
+            
+            // Reset brick status
+            for (let c = 0; c < brickColumnCount; c++) {
+                for (let r = 0; r < brickRowCount; r++) {
+                    bricks[c][r].status = 1;
+                }
+            }
+            
+            // Reset game over flag
+            gameOver = false;
+            
+            // Clear the "Game Over" text
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            // Start the game again
+            draw();
+        }
+
+        draw();
+    </script>
+        <script src="/frontend/js/app.js"></script>
+
+</body>
+</html>
